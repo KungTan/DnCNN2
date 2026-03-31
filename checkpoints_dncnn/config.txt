@@ -1,0 +1,31 @@
+Net(DnCNN(
+  (mse): MSELoss()
+  (conv): ModuleList(
+    (0): Conv2d(1, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1-6): 6 x Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (7): Conv2d(64, 1, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  )
+  (bn): ModuleList(
+    (0-5): 6 x BatchNorm2d(64, eps=64, momentum=0.1, affine=True, track_running_stats=True)
+  )
+))
+TrainSet(NoisyBSDSDataset(mode=train, image_size=(480, 640), sigma=30, bit_depth=14))
+ValSet(NoisyBSDSDataset(mode=test, image_size=(480, 640), sigma=30, bit_depth=14))
+Optimizer(Adam (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    decoupled_weight_decay: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 0.001
+    maximize: False
+    weight_decay: 0
+))
+StatsManager(DenoisingStatsManager)
+BatchSize(4)
+PerformValidationDuringTraining(True)
+
